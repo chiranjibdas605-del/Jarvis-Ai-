@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>J.A.R.V.I.S AI</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar glass">
+    <button class="icon-button menu-button" id="menuBtn" aria-label="Open menu">☰</button>
+    <div class="brand">
+      <div class="brand-logo">J</div>
+      <div><h2>J.A.R.V.I.S</h2><small>PERSONAL AI SYSTEM</small></div>
+    </div>
+    <div class="online"><i></i> ONLINE</div>
+  </header>
+
+  <main class="container">
+    <section class="page active" data-page="home" id="homePage">
+      <section class="hero glass">
+        <div class="hero-text">
+          <span class="eyebrow">YOUR PERSONAL AI ASSISTANT</span>
+          <h1>GOOD <span id="greeting">EVENING</span></h1>
+          <h2>How can I help you?</h2>
+          <p>I'm ready when you are.</p>
+          <div class="clock" id="clock">--:--:--</div>
+          <div class="date" id="todayDate">Loading date...</div>
+        </div>
+        <div class="orb-area" id="orb">
+          <div class="orb-halo"></div><div class="ring ring1"></div>
+          <div class="ring ring2"></div><div class="ring ring3"></div>
+          <div class="orb-core"><span>J</span></div>
+          <div class="orb-label" id="orbLabel">STANDBY</div>
+        </div>
+        <div class="voice-control">
+          <strong>VOICE INTERFACE</strong>
+          <p id="voiceStatus">Tap the microphone to speak</p>
+          <button id="micBtn" class="primary-button">🎙 START LISTENING</button>
+        </div>
+      </section>
+
+      <section class="section-heading">
+        <div><small>YOUR WORKSPACE</small><h2>Quick Access</h2></div>
+        <span class="subtle">Choose a system</span>
+      </section>
+      <div class="feature-grid">
+        <button class="feature-card" data-page-target="chat"><span class="feature-icon">◌</span><b>AI Chat</b><small>Talk with JARVIS</small><span class="arrow">↗</span></button>
+        <button class="feature-card" data-page-target="voice"><span class="feature-icon">♬</span><b>Voice Assistant</b><small>Speak and listen</small><span class="arrow">↗</span></button>
+        <button class="feature-card" data-page-target="notes"><span class="feature-icon">▤</span><b>Notes</b><small>Save your thoughts</small><span class="arrow">↗</span></button>
+        <button class="feature-card" data-page-target="reminders"><span class="feature-icon">◷</span><b>Reminders</b><small>Keep on schedule</small><span class="arrow">↗</span></button>
+        <button class="feature-card" data-page-target="calculator"><span class="feature-icon">＋</span><b>Calculator</b><small>Quick calculations</small><span class="arrow">↗</span></button>
+        <button class="feature-card" data-action="weather"><span class="feature-icon">☼</span><b>Weather</b><small>Local conditions</small><span class="arrow">↗</span></button>
+        <button class="feature-card" data-action="search"><span class="feature-icon">⌕</span><b>Search</b><small>Wikipedia search</small><span class="arrow">↗</span></button>
+        <button class="feature-card" data-page-target="settings"><span class="feature-icon">⚙</span><b>Settings</b><small>Personal preferences</small><span class="arrow">↗</span></button>
+      </div>
+
+      <section class="panel glass launch-panel">
+        <div class="panel-title"><div><small>APPLICATIONS</small><h2>Launch Pad</h2></div></div>
+        <div class="app-list">
+          <a href="https://www.google.com/" target="_blank" rel="noopener">Google <span>↗</span></a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube <span>↗</span></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram <span>↗</span></a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook <span>↗</span></a>
+          <a href="https://web.whatsapp.com/" target="_blank" rel="noopener">WhatsApp Web <span>↗</span></a>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" data-page="chat" id="chatPage">
+      <div class="page-heading"><div><small>INTERACTION</small><h1>AI Chat</h1><p>Ask anything. JARVIS is listening.</p></div><span class="live">LIVE</span></div>
+      <section class="panel glass chat-panel">
+        <div id="chatBox" class="chat-box"><div class="message assistant"><b>JARVIS</b><p>Hello! I am JARVIS. How can I help you?</p></div></div>
+        <form id="chatForm" class="chat-form">
+          <input id="userInput" placeholder="Ask me anything..." autocomplete="off">
+          <button type="submit" aria-label="Send message">➤</button>
+        </form>
+      </section>
+    </section>
+
+    <section class="page" data-page="voice" id="voicePage">
+      <div class="page-heading"><div><small>VOICE SYSTEM</small><h1>Voice Assistant</h1><p>Speak to JARVIS using your microphone.</p></div></div>
+      <section class="panel glass voice-page-card">
+        <div class="orb-area large-orb" id="voiceOrb">
+          <div class="orb-halo"></div><div class="ring ring1"></div><div class="ring ring2"></div><div class="ring ring3"></div>
+          <div class="orb-core"><span>J</span></div><div class="orb-label" id="voiceOrbLabel">READY</div>
+        </div>
+        <p id="voiceStatusMirror">Tap the microphone to speak</p>
+        <button id="voicePageMic" class="primary-button">🎙 START LISTENING</button>
+        <p class="hint">Voice input works best in Chrome. Microphone permission is required.</p>
+      </section>
+    </section>
+
+    <section class="page" data-page="notes" id="notesPage">
+      <div class="page-heading"><div><small>PERSONAL MEMORY</small><h1>Notes</h1><p>Your saved notes stay on this device.</p></div><span id="noteCount" class="count">0</span></div>
+      <section class="panel glass">
+        <form id="noteForm" class="mini-form"><input id="noteInput" placeholder="Write a note..."><button type="submit">ADD NOTE</button></form>
+        <div id="notesList" class="saved-list"></div>
+      </section>
+    </section>
+
+    <section class="page" data-page="reminders" id="remindersPage">
+      <div class="page-heading"><div><small>SCHEDULE</small><h1>Reminders</h1><p>Set a reminder for a future time.</p></div><span id="reminderCount" class="count">0</span></div>
+      <section class="panel glass">
+        <form id="reminderForm" class="reminder-form">
+          <input id="reminderText" placeholder="Reminder title">
+          <input id="reminderTime" type="datetime-local">
+          <button type="submit">SET REMINDER</button>
+        </form>
+        <div id="remindersList" class="saved-list"></div>
+        <p class="hint">Keep JARVIS open for in-app reminder alerts.</p>
+      </section>
+    </section>
+
+    <section class="page" data-page="calculator" id="calculatorPage">
+      <div class="page-heading"><div><small>UTILITY</small><h1>Calculator</h1><p>Calculate expressions with brackets.</p></div></div>
+      <section class="panel glass calculator-card">
+        <input id="calculatorInput" placeholder="Example: (25 + 5) * 2">
+        <p id="calculatorResult">Enter an expression.</p>
+        <button id="calculateBtn" class="primary-button">CALCULATE</button>
+      </section>
+    </section>
+
+    <section class="page" data-page="settings" id="settingsPage">
+      <div class="page-heading"><div><small>PREFERENCES</small><h1>Settings</h1><p>Personalize your JARVIS experience.</p></div></div>
+      <section class="panel glass">
+        <label class="setting">Language<select id="language"><option value="en-IN">English</option><option value="hi-IN">Hindi</option><option value="as-IN">Assamese</option></select></label>
+        <label class="setting">Speak replies<input type="checkbox" id="speakToggle" checked></label>
+        <div class="setting static-setting">Interface theme <span>Glossy monochrome</span></div>
+      </section>
+    </section>
+
+    <section class="page" data-page="search" id="searchPage">
+      <div class="page-heading"><div><small>KNOWLEDGE</small><h1>Search</h1><p>Search Wikipedia articles.</p></div></div>
+      <section class="panel glass">
+        <form id="searchForm" class="chat-form"><input id="searchInput" placeholder="What do you want to search?"><button type="submit">⌕</button></form>
+        <div id="searchResults" class="saved-list"></div>
+      </section>
+    </section>
+
+    <footer>J.A.R.V.I.S AI · PERSONAL ASSISTANT</footer>
+  </main>
+
+  <nav class="bottom-nav glass" aria-label="Main navigation">
+    <button class="nav-item active" data-page-target="home"><span>⌂</span>Home</button>
+    <button class="nav-item" data-page-target="chat"><span>▢</span>Chat</button>
+    <button class="nav-item" data-page-target="tools"><span>＋</span>Tools</button>
+    <button class="nav-item" data-page-target="notes"><span>▤</span>Notes</button>
+    <button class="nav-item" data-page-target="settings"><span>⚙</span>Settings</button>
+  </nav>
+  <div id="toast" class="toast"></div>
+</body>
+</html>
+
